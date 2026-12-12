@@ -1,171 +1,168 @@
-# Finansal Analiz Platformu – Yapay Zekâ Destekli Bitirme Projesi
+# AI-Powered Financial Analysis Platform
 
-Finansal Analiz Platformu; **finansal veri görselleştirme, teknik analiz, yapay zekâ destekli doğal dil etkileşimi, portföy yönetimi, trade günlüğü ve sosyal paylaşım** özelliklerini tek bir platform altında birleştiren Yazılım Mühendisliği bitirme projesidir.
+**AI-Powered Financial Analysis Platform** is a Software Engineering capstone project that combines **financial data visualization, technical analysis, AI-assisted natural language interaction, portfolio management, trade journaling, and social sharing** within a single platform.
 
-Platform, finansal analiz sürecini özellikle yeni başlayan kullanıcılar için daha **erişilebilir, öğretici ve kullanıcı odaklı** hale getirmeyi amaçlamaktadır.
+The platform is designed to make financial analysis more **accessible, educational, and user-friendly**, particularly for beginner users.
 
-🌐 **Canlı Demo:** [kriptotufan.com](https://kriptotufan.com/)
+🌐 **Live Demo:** [kriptotufan.com](https://kriptotufan.com/)
 
-## Temel Modüller
+## Core Modules
 
-Platform altı temel modülden oluşmaktadır:
+| Module | Description |
+| --- | --- |
+| Home | Provides quick access to the platform's main features and modules |
+| Market | Displays financial assets, charts, and technical analysis tools |
+| FinansAI | Turkish AI-powered question-and-answer system focused on finance and cryptocurrency |
+| Forum | Social area where users can share financial analyses and interact with other users |
+| Portfolio | Allows users to manage financial assets and watchlists |
+| Trade Journal | Records completed trades and analysis history |
 
-- **Ana Sayfa** — Platform özelliklerine ve ana modüllere hızlı erişim
-- **Piyasa** — Finansal varlıkların görüntülenmesi, grafik ve teknik analiz araçları
-- **FinansAI** — Türkçe finans ve kripto odaklı yapay zekâ destekli soru-cevap sistemi
-- **Forum** — Kullanıcıların analizlerini paylaşabildiği sosyal etkileşim alanı
-- **Portföy** — Finansal varlıkların ve kullanıcı takip listelerinin yönetimi
-- **Trade Günlüğü** — Gerçekleştirilen işlemlerin ve analiz geçmişinin kaydedilmesi
+## AI Module
 
-## Yapay Zekâ Modülü
+The AI component is based on **Qwen2.5-0.5B-Instruct**.
 
-Projenin yapay zekâ tarafında **Qwen2.5-0.5B-Instruct** taban modeli kullanılmıştır.
+The base model was adapted to the Turkish finance and cryptocurrency domain using **LoRA / QLoRA fine-tuning** and integrated into the platform through a **FastAPI** service.
 
-Model, Türkçe kripto ve finans alanına uyarlanmak amacıyla **LoRA / QLoRA** yöntemiyle fine-tuning işleminden geçirilmiş ve **FastAPI** servisi üzerinden platforma entegre edilmiştir.
+The system supports two main AI interaction modes:
 
-Yapay zekâ sistemi iki farklı kullanım biçimine sahiptir:
+| Mode | Description |
+| --- | --- |
+| FinansAI Chat | Provides Turkish question-and-answer support for finance and cryptocurrency concepts |
+| Natural Language Commands | Converts commands such as `"Add RSI to the BTC chart"` into chart and technical analysis actions |
 
-- **FinansAI Sohbet Modu:** Finans ve kripto kavramları hakkında Türkçe soru-cevap desteği
-- **Doğal Dil Komut Modu:** `"BTC grafiğine RSI ekle"` gibi komutların analiz edilerek grafik ve teknik analiz işlemlerine dönüştürülmesi
+The natural language command system uses a rule-based parser to interpret user requests and map them to supported platform actions.
 
-Doğal dil komut tarafı kural tabanlı bir parser ile çalışmaktadır.
+## Model Fine-Tuning
 
-## Model Eğitimi
+The custom LLM adapter was trained with the following configuration:
 
-Özel LLM adaptörünün eğitim sürecinde:
+| Parameter | Value |
+| --- | --- |
+| Base Model | Qwen2.5-0.5B-Instruct |
+| Fine-Tuning Method | LoRA / 4-bit QLoRA |
+| Training Environment | Google Colab T4 GPU |
+| Training Samples | 1,106 |
+| Validation Samples | 96 |
+| Data Format | ChatML |
+| Epochs | 4 |
+| Learning Rate | `2e-4` |
+| LoRA Rank | `16` |
+| LoRA Alpha | `32` |
+| LoRA Dropout | `0.05` |
 
-- Qwen2.5-0.5B-Instruct taban modeli
-- LoRA / 4-bit QLoRA
-- Google Colab T4 GPU
-- 1.106 eğitim örneği
-- 96 doğrulama örneği
-- ChatML veri formatı
-- 4 epoch
-- Learning rate: `2e-4`
-- LoRA rank: `16`
-- LoRA alpha: `32`
-- LoRA dropout: `0.05`
+Only approximately **1.75% of the model parameters** were trained, and the resulting output was saved as a LoRA adapter.
 
-kullanılmıştır.
+## FinansAI Fine-Tuning Dataset
 
-Modelin yalnızca yaklaşık **%1,75'lik parametre alt kümesi** eğitilmiş ve eğitim çıktısı LoRA adaptörü olarak kaydedilmiştir.
+A custom dataset containing **1,106 training examples** was prepared to adapt FinansAI to the Turkish finance and cryptocurrency domain.
 
-## FinansAI Fine-Tuning Eğitim Verisi
+The dataset includes finance- and cryptocurrency-related question-and-answer examples as well as instruction samples designed to guide the model toward specific behavior, including:
 
-FinansAI modelinin Türkçe finans ve kripto alanına uyarlanması amacıyla hazırlanan **1.106 örnekten oluşan fine-tuning eğitim verisi** repository içerisinde paylaşılmıştır.
+- Remaining within the finance and cryptocurrency domain
+- Highlighting financial risks
+- Avoiding definitive investment advice
+- Producing clear and explanatory responses in Turkish
 
-Veri seti; finans ve kripto kavramlarına yönelik soru-cevap örneklerinin yanı sıra modelin:
+📄 [View the FinansAI Fine-Tuning Dataset](./train.jsonl)
 
-- Finans ve kripto alanında kalması
-- Riskleri vurgulaması
-- Kesin yatırım tavsiyesi vermemesi
-- Kullanıcı sorularına Türkçe ve açıklayıcı yanıtlar üretmesi
+## System Architecture
 
-gibi davranışlarını şekillendirmek amacıyla hazırlanmış instruction örneklerini içermektedir.
+The platform was developed using a modular and layered architecture.
 
-📄 [FinansAI Fine-Tuning Eğitim Verisini Görüntüle](./train.jsonl)
+```text
+User Interface
+      ↓
+   REST API
+      ↓
+Application Services
+      ↓
+Data Layer / External Services
+```
 
-## Sistem Mimarisi
+Financial data, user management, AI functionality, technical analysis, forum features, portfolio management, and trade journaling are handled as separate functional modules.
 
-Platform modüler ve katmanlı bir mimari anlayışıyla geliştirilmiştir.
+## Technology Stack
 
-Temel yapı:
+| Area | Technologies |
+| --- | --- |
+| Frontend | React.js, HTML, CSS, JavaScript |
+| Backend & API | Spring Boot, PHP, REST API |
+| AI & NLP | Python, FastAPI, Qwen2.5-0.5B-Instruct, LoRA, QLoRA |
+| Database | Microsoft SQL Server |
+| Financial Data | Binance API |
+| API Development & Testing | Postman, Swagger |
+| Model Training | Google Colab |
 
-`Kullanıcı Arayüzü → REST API → Uygulama Servisleri → Veri Katmanı / Harici Servisler`
+## Technical Analysis
 
-Sistem içerisinde finansal veri, kullanıcı yönetimi, yapay zekâ, teknik analiz, forum, portföy ve trade günlüğü işlevleri ayrı modüller halinde ele alınmıştır.
+The platform provides near real-time financial market data and supports multiple technical analysis operations.
 
-## Kullanılan Teknolojiler
+The main technical indicators implemented in the project include:
 
-### Frontend
+- RSI
+- EMA
+- MACD
+- Bollinger Bands
 
-`React.js` `HTML` `CSS` `JavaScript`
+These tools can be accessed directly through the chart interface and through supported natural language commands.
 
-### Backend ve API
+## User Research
 
-`Spring Boot` `PHP` `REST API`
+A **150-participant persona study** was conducted to better understand user expectations and improve the platform's user experience.
 
-### Yapay Zekâ
+| User Profile | Participants |
+| --- | ---: |
+| AI-Oriented Users | **51** |
+| Simple / Technical Users | **42** |
+| Pro / Analytical Users | **33** |
+| Social / Community-Oriented Users | **24** |
 
-`Python` `FastAPI` `Qwen2.5-0.5B-Instruct` `LoRA` `QLoRA` `NLP`
+The findings were used to guide design decisions related to the interface, FinansAI accessibility, and social features.
 
-### Veritabanı
+## Testing Process
 
-`Microsoft SQL Server`
+The platform's main user flows and modules were evaluated through **17 test scenarios**.
 
-### Harici Servis ve Araçlar
+| Testing Area | Examples |
+| --- | --- |
+| Authentication | User registration and login |
+| AI Interaction | FinansAI message and response flow |
+| Natural Language Processing | Command interpretation and execution |
+| Market Data | Binance market data integration |
+| Charting | Time interval selection and visualization |
+| Technical Analysis | Technical indicator behavior |
+| Social Features | Forum post creation |
+| API Validation | Endpoint behavior and responses |
+| Error Handling | Invalid input and failure scenarios |
+| End-to-End Flow | Interactions between multiple platform modules |
 
-`Binance API` `Postman` `Swagger` `Google Colab`
+The testing process used **Postman, Swagger, and manual test scenarios**.
 
-## Teknik Analiz
+## Project Report
 
-Platform üzerinde finansal varlıkların gerçek zamana yakın verileri görüntülenebilmekte ve çeşitli teknik analiz işlemleri gerçekleştirilebilmektedir.
+The final project report contains detailed information about the system architecture, development process, database structure, AI model, user research, testing process, and project results.
 
-Proje kapsamında kullanılan başlıca teknik göstergeler arasında:
+📄 [View the Final Project Report](./FINANCIAL_AI_PLATFORM_FINAL_REPORT.pdf)
 
-`RSI` `EMA` `MACD` `Bollinger Bands`
+## Project Posters
 
-gibi indikatörler bulunmaktadır.
+The vertical and horizontal posters prepared for the capstone project are available below:
 
-## Kullanıcı Araştırması
+📑 [View the Vertical Project Poster](./FINANCIAL_AI_PLATFORM_POSTER_VERTICAL.pdf)
 
-Platformun kullanıcı deneyimini değerlendirmek amacıyla **150 katılımcıyla persona çalışması** gerçekleştirilmiştir.
+📑 [View the Horizontal Project Poster](./FINANCIAL_AI_PLATFORM_POSTER_HORIZONTAL.pdf)
 
-Katılımcılar dört temel profile ayrılmıştır:
+> **Note:** The posters were prepared as presentation-oriented summary materials. The final project report should be considered the primary source for the most detailed and up-to-date technical information.
 
-- Yapay zekâ odaklı kullanıcı: **51**
-- Sade / teknik kullanıcı: **42**
-- Pro / analitik kullanıcı: **33**
-- Sosyal / topluluk odaklı kullanıcı: **24**
+## About This Repository
 
-Elde edilen sonuçlar platformun arayüz, FinansAI erişimi ve sosyal özelliklerine ilişkin tasarım kararlarında kullanılmıştır.
+This repository was created to provide access to the project's **live demonstration and academic/technical documentation** in one place.
 
-## Test Süreci
+The application source code is not published in this repository. The working version of the platform can be accessed through the live demo.
 
-Platformun temel kullanıcı akışları ve modülleri **17 test senaryosu** üzerinden değerlendirilmiştir.
+🌐 [View the Live Platform](https://kriptotufan.com/)
 
-Testlerde:
-
-- Kullanıcı kayıt ve giriş işlemleri
-- FinansAI mesaj ve yanıt akışı
-- Doğal dil komut işleme
-- Binance piyasa verisi
-- Grafik zaman aralıkları
-- Teknik indikatörler
-- Forum paylaşımı
-- API endpoint doğrulaması
-- Hata yönetimi
-- Modüller arası uçtan uca akış
-
-kontrol edilmiştir.
-
-Test sürecinde **Postman, Swagger ve manuel test senaryoları** kullanılmıştır.
-
-## Proje Raporu
-
-Projenin mimarisi, geliştirme süreci, veritabanı yapısı, yapay zekâ modeli, kullanıcı araştırması, testleri ve sonuçları ayrıntılı olarak final raporunda yer almaktadır.
-
-📄 [Bitirme Projesi Final Raporunu Görüntüle](./FINANCIAL_AI_PLATFORM_FINAL_REPORT.pdf)
-
-## Proje Posterleri
-
-Bitirme projesi kapsamında hazırlanan yatay ve dikey posterler:
-
-📑 [Dikey Proje Posterini Görüntüle](./FINANCIAL_AI_PLATFORM_POSTER_VERTICAL.pdf)
-
-📑 [Yatay Proje Posterini Görüntüle](./FINANCIAL_AI_PLATFORM_POSTER_HORIZONTAL.pdf)
-
-> **Not:** Posterler proje sunumu amacıyla hazırlanmış özet materyallerdir. Güncel ve ayrıntılı teknik bilgiler için final proje raporu esas alınmalıdır.
-
-## Repository Hakkında
-
-Bu repository, projenin **canlı demosunu ve akademik/teknik dokümantasyonunu** bir arada sunmak amacıyla hazırlanmıştır.
-
-Kaynak kodlar bu repository içerisinde yayımlanmamıştır. Projenin çalışan sürümüne canlı demo bağlantısı üzerinden erişilebilir.
-
-🌐 [Canlı Platformu Görüntüle](https://kriptotufan.com/)
-
-## Proje Ekibi
+## Project Team
 
 - Mert Uğur
 - Furkan Tufan
