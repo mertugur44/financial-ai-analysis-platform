@@ -1,11 +1,8 @@
-
 # AI-Powered Financial Analysis Platform
 
 Financial AI is a full-stack financial analysis platform developed as a Software Engineering graduation project, combining near real-time cryptocurrency market data, interactive technical analysis, AI-assisted natural language interaction, portfolio management and trade journaling.
 
 The platform integrates a domain-specific Turkish language model, FinansAI, with financial analysis tools to make market information more accessible, educational and interactive.
-
-**Live Demo:** [kriptotufan.com](https://kriptotufan.com/)
 
 ## Application Preview
 
@@ -278,7 +275,7 @@ The testing process included manual functional testing, API testing with Postman
 
 This repository serves as the public portfolio and academic documentation of the Financial AI Analysis Platform.
 
-It includes the live demonstration link, application previews, academic project report, presentation posters and the FinansAI training dataset.
+It includes application previews, the academic project report, presentation posters and the FinansAI training dataset.
 
 The application source code is not included in this repository.
 
@@ -288,8 +285,8 @@ The platform was developed for academic, informational and educational purposes.
 
 Financial information, technical indicators and AI-generated responses do not constitute investment advice or guarantee future market performance.
 
-## Project Team
+## Authors
 
-- [Mert Uğur](https://github.com/mertugur44)
+- Mert Uğur
 - Furkan Tufan
 - Sudenaz Özel
