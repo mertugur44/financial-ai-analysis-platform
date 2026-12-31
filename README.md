@@ -15,7 +15,7 @@ The platform integrates a domain-specific Turkish language model, FinansAI, with
 
 ### Interactive Chart Analysis
 
-![Interactive Candlestick Chart](docs/screenshots/chart-analysis.png)
+![Interactive Candlestick Chart](docs/screenshots/chart-analysis1.png)
 
 ### Technical Indicators & Fibonacci Analysis
 
